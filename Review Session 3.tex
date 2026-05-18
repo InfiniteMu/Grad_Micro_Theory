@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{Micro Theory, AS 180.602}\\
+Review Session 3
+\end{center}
+
+
+
+1. In class we discussed an all-pay auction. Here we consider a discrete version of it.
+Each bidder submits a bid. The highest bid gets the good, but all bidders pay their bids.
+Suppose player 1 values the item at $3$ while player 2 values the item at $5$.
+Each player can bid either $0$, $1$, or $2$.
+
+If player $i$ bids more than player $j$, then $i$ wins the item and both players pay.
+If both players bid the same amount, then each wins the item with equal probability,
+and again both players pay. Each player’s payoff is the difference between the value
+of the item (if he wins) and the amount that he pays.
+
+\begin{enumerate}
+\item[(a)]Write down the strategic form of this game.
+\item[(b)]Does either player have a weakly or strictly dominated strategy?
+\item[(c)]What strategies survive the process of iterated deletion of strictly
+dominated strategies? What about iterated deletion of weakly dominated strategies?
+\item[(d)]Find all the Nash equilibria in mixed strategies.
+\end{enumerate}
+
+% ------------------------------------------------------------
+% Discrete all-pay auction: v1=3, v2=5, bids in {0,1,2}
+% ------------------------------------------------------------
+
+\paragraph{Setup.}
+Each player $i\in\{1,2\}$ chooses a bid $b_i\in\{0,1,2\}$. All bidders pay their bids.
+If $b_i>b_j$, then $i$ wins for sure and payoffs are
+\[
+u_i = v_i-b_i,\qquad u_j=-b_j.
+\]
+If $b_i=b_j$, each wins w.p.\ $1/2$, so
+\[
+u_i=\tfrac12 v_i-b_i,\qquad u_j=\tfrac12 v_j-b_j.
+\]
+Here $v_1=3$ and $v_2=5$.
+
+\begin{enumerate}
+\item[(a)] \textbf{Strategic form.}
+Players: $\{1,2\}$. Action sets: $B_1=B_2=\{0,1,2\}$.
+Payoffs given by the following matrix (rows are $b_1$, columns are $b_2$):
+\[
+\begin{array}{c|ccc}
+ & b_2=0 & b_2=1 & b_2=2\\ \hline
+b_1=0 & (\,\tfrac32,\tfrac52\,) & (\,0,4\,) & (\,0,3\,)\\
+b_1=1 & (\,2,0\,) & (\,\tfrac12,\tfrac32\,) & (\, -1,3\,)\\
+b_1=2 & (\,1,0\,) & (\,1,-1\,) & (\, -\tfrac12,\tfrac12\,)
+\end{array}
+\]
+
+\item[(b)] \textbf{Dominated strategies.}
+For player 2, 2 strictly dominates 0
+
+\item[(c)] \textbf{Iterated deletion.}
+player 2: 1,2
+player 1: 0,2 
+
+
+\item[(d)] \textbf{All mixed-strategy Nash equilibria.}
+There is no pure-strategy Nash equilibrium.
+
+Let player 1 mix on $\{0,2\}$ with $\Pr(b_1=0)=x$ and $\Pr(b_1=2)=1-x$,
+and player 2 mix on $\{1,2\}$ with $\Pr(b_2=1)=y$ and $\Pr(b_2=2)=1-y$.
+Indifference conditions:
+
+\emph{Player 1:} expected payoffs of $b_1=0$ and $b_1=2$ against $(y,1-y)$ are
+\[
+U_1(0)=0\cdot y+0\cdot(1-y)=0,\qquad
+U_1(2)=1\cdot y + \Bigl(-\tfrac12\Bigr)(1-y)=\tfrac32 y-\tfrac12.
+\]
+Set $U_1(0)=U_1(2)$ to get $\tfrac32 y-\tfrac12=0 \Rightarrow y=\tfrac13$.
+
+\emph{Player 2:} expected payoffs of $b_2=1$ and $b_2=2$ against $(x,1-x)$ are
+\[
+U_2(1)=4x+(-1)(1-x)=5x-1,\qquad
+U_2(2)=3x+\tfrac12(1-x)=\tfrac52 x+\tfrac12.
+\]
+Set $U_2(1)=U_2(2)$ to get $5x-1=\tfrac52 x+\tfrac12 \Rightarrow x=\tfrac35$.
+
+Check that the unused bids are not profitable deviations:
+given $y=\tfrac13$, player 1's $b_1=1$ yields
+\[
+U_1(1)=\tfrac12\cdot\tfrac13 + (-1)\cdot\tfrac23 = -\tfrac12 < 0,
+\]
+and given $x=\tfrac35$, player 2's $b_2=0$ yields
+\[
+U_2(0)=\tfrac52\cdot\tfrac35 + 0\cdot\tfrac25 = \tfrac32 < 2,
+\]
+so $b_2=0$ is not a best reply.
+
+Therefore the (unique) mixed-strategy Nash equilibrium is:
+\[
+\sigma_1:\ (b_1=0,b_1=1,b_1=2)=\Bigl(\tfrac35,0,\tfrac25\Bigr),\qquad
+\sigma_2:\ (b_2=0,b_2=1,b_2=2)=\Bigl(0,\tfrac13,\tfrac23\Bigr).
+\]
+\end{enumerate}
+
+
+\vspace{1.5em}
+
+2. Consider the following prisoners’ dilemma game:
+
+\[
+\begin{array}{c|cc}
+ & C & D \\
+\hline
+C & (5,5) & (0,7) \\
+D & (7,0) & (1,1)
+\end{array}
+\]
+
+Suppose that there is an institution that taxes $D$, that is, for each player,
+if she chooses $D$, she pays a tax that costs her payoff $t>0$.
+
+\begin{enumerate}
+\item[(a)] For what values of $t$ does a player have a strictly dominated strategy?
+What about a weakly dominated strategy?
+\item[(b)] Find all the mixed-strategy Nash equilibria as functions of $t$.
+Are there values of $t$ such that $(C,C)$ constitutes a Nash equilibrium?
+Are there values of $t$ such that $(C,C)$ constitutes a unique Nash equilibrium?
+\end{enumerate}
+
+Suppose now that prior to playing the game, the two players each choose a $t>0$.
+If they choose the same $t$, then they go on to play the simultaneous-move game
+with the tax $t$ on the action $D$.
+If they choose different $t$, then there is no tax on the action $D$.
+
+\begin{enumerate}
+\item[(c)] Does there exist a subgame perfect equilibrium in which $(C,C)$
+is chosen in the simultaneous-move game? If so, find one; if not, explain why not.
+Does there exist a subgame perfect equilibrium in which $(D,D)$ is chosen
+in the simultaneous-move game? If so, find one; if not, explain why not.
+\end{enumerate}
+
+% ------------------------------------------------------------
+% Prisoners' dilemma with a tax t>0 on action D
+% ------------------------------------------------------------
+
+\paragraph{Stage game with tax.}
+If a player chooses $D$, she pays a tax $t>0$ (subtracted from her payoff).
+Thus the taxed payoff matrix is
+\[
+\begin{array}{c|cc}
+ & C & D \\
+\hline
+C & (5,5) & (0,\ 7-t) \\
+D & (7-t,\ 0) & (1-t,\ 1-t)
+\end{array}
+\]
+(Only the player(s) choosing $D$ lose $t$.)
+
+% ------------------------------------------------------------
+\begin{enumerate}
+\item[(a)] \textbf{Dominance as a function of $t$.}
+
+Fix player $i$ and compare $C$ vs $D$ against the opponent's action.
+
+Against opponent $C$:
+\[
+u_i(C,C)=5,\qquad u_i(D,C)=7-t.
+\]
+So $C$ is better iff $5>7-t \iff t>2$ (indifferent at $t=2$).
+
+Against opponent $D$:
+\[
+u_i(C,D)=0,\qquad u_i(D,D)=1-t.
+\]
+So $C$ is better iff $0>1-t \iff t>1$ (indifferent at $t=1$).
+
+Therefore:
+\begin{itemize}
+\item If $t>2$, then $C$ yields a strictly higher payoff than $D$ against both $C$ and $D$,
+so \emph{$D$ is strictly dominated by $C$}.
+\item If $t=2$, then $C$ is weakly better than $D$ against both actions and strictly better against $D$,
+so \emph{$D$ is weakly dominated by $C$} (but not strictly).
+\item If $1<t<2$, then $C$ is better against $D$ but worse against $C$, hence \emph{no dominance}.
+\item If $t=1$, then $D$ is better against $C$ and ties against $D$, hence \emph{no dominance}.
+\item If $0<t<1$, then $D$ is better against both $C$ and $D$, so \emph{$C$ is strictly dominated by $D$}.
+\end{itemize}
+
+\item[(b)] \textbf{Mixed-strategy Nash equilibria as functions of $t$.}
+
+Let the opponent play $C$ with probability $p\in[0,1]$.
+Player $i$'s expected payoffs from $C$ and $D$ are
+\[
+U_i(C)=5p+0\cdot(1-p)=5p,
+\]
+\[
+U_i(D)=(7-t)p+(1-t)(1-p)=(6)p+(1-t).
+\]
+(Algebra: $(7-t)p+(1-t)-(1-t)p = (7-t-(1-t))p+(1-t)=6p+(1-t)$.)
+
+Indifference $U_i(C)=U_i(D)$ gives
+\[
+5p = 6p + (1-t)\quad\Longrightarrow\quad p = t-1.
+\]
+Hence an \emph{interior} mixed equilibrium exists iff $t-1\in(0,1)$, i.e.\ $t\in(1,2)$.
+In that case, the (symmetric) mixed NE is
+\[
+\sigma(C)=t-1,\qquad \sigma(D)=2-t.
+\]
+
+At boundary/other regions, equilibria are pure:
+\begin{itemize}
+\item If $0<t<1$, then $D$ strictly dominates $C$, so the unique NE is $(D,D)$.
+\item If $t>2$, then $C$ strictly dominates $D$, so the unique NE is $(C,C)$.
+\item If $t=1$, best responses yield $(D,D)$ (and no mixing since $p=t-1=0$ puts you at boundary).
+\item If $t=2$, best responses yield $(C,C)$ (and no interior mixing since $p=t-1=1$).
+\end{itemize}
+
+\emph{When is $(C,C)$ a Nash equilibrium?}
+Player $i$ prefers $C$ to $D$ when the opponent plays $C$ iff $5\ge 7-t$,
+i.e.\ iff $t\ge 2$. Thus
+\[
+(C,C)\ \text{is a Nash equilibrium iff}\ t\ge 2.
+\]
+
+\emph{When is $(C,C)$ a unique Nash equilibrium?}
+This happens when $C$ strictly dominates $D$, i.e.\ iff $t>2$.
+(At $t=2$, $(C,C)$ is an equilibrium, but not strictly dominant at $C$ against $C$; uniqueness still holds in this
+$2\times 2$ game, but dominance is weak. If you want the clean ``strict'' uniqueness condition, use $t>2$.)
+
+% ------------------------------------------------------------
+\item[(c)] \textbf{Endogenous choice of $t$ (tax chosen before play).}
+
+The extensive form is:
+\[
+\text{Stage 1: each chooses } t_i>0.\qquad
+\text{Stage 2: if } t_1=t_2=t,\ \text{play taxed game with }t;\ \text{else play untaxed game (}t=0\text{).}
+\]
+
+\emph{Does there exist an SPNE inducing $(C,C)$ in stage 2?}
+Yes. Pick any $t^\ast>2$.
+Consider the strategy profile:
+\begin{itemize}
+\item Stage 1: both players choose $t^\ast$.
+\item Stage 2: in every subgame, play the Nash equilibrium of the induced stage game
+(so if taxes match at $t^\ast>2$, play $(C,C)$; if taxes mismatch, the untaxed game has unique NE $(D,D)$).
+\end{itemize}
+Given the other chooses $t^\ast$, deviating to any $t'\neq t^\ast$ triggers no tax, hence stage-2 outcome $(D,D)$,
+giving payoff $1$, whereas staying with $t^\ast$ yields $(C,C)$ with payoff $5$.
+Thus no profitable deviation in stage 1, and stage-2 play is Nash in every subgame, so this is an SPNE.
+
+\emph{Does there exist an SPNE inducing $(D,D)$ in stage 2?}
+Yes. For example, let both players choose any different taxes in equilibrium (or more simply, any common $t\in(0,1)$).
+A clean construction:
+
+One simple way: choose $t_1=t_2=t$ with $0<t<1$ instead.
+Then stage 2 has unique equilibrium $(D,D)$ under the tax (since $D$ strictly dominates),
+and deviating to a different $t'$ removes the tax, but the untaxed game also has $(D,D)$ uniquely,
+so deviation does not change the continuation payoff (still $1$).
+Hence for any $t\in(0,1)$,
+\[
+(t_1 \neq t_2)\ \text{in stage 1 and }(D,D)\ \text{in stage 2 is an SPNE.}
+\]
+\end{enumerate}
+
+\vspace{1.5em}
+
+
+
+\end{document}

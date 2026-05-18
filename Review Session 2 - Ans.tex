@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{AS 180.602 Micro Theory II, Spring 2026}\\
+Review Session 2 Exercises \;(\textit{with solutions})
+\end{center}
+
+\vspace{1em}
+
+\section*{1. Mixed Strategy Nash Equilibria}
+
+Find all the mixed (including pure) strategy Nash equilibria of the following game:
+
+\[
+\begin{array}{c|ccc}
+ & L & C & R \\
+\hline
+U & (1,3) & (3,2) & (5,0) \\
+M & (4,1) & (3,2) & (2,3) \\
+D & (0,5) & (1,3) & (1,1)
+\end{array}
+\]
+
+\subsection*{Solution}
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Step 1 (eliminate a dominated strategy).}
+For Player 1, $M$ strictly dominates $D$ since
+\[
+4>0,\qquad 3>1,\qquad 2>1.
+\]
+Hence in any Nash equilibrium, Player 1 assigns probability $0$ to $D$.
+
+\item \textbf{Step 2 (let Player 1 mix over $U$ and $M$).}
+Let Player 1 play $U$ with probability $p$ and $M$ with probability $1-p$.
+Player 2's expected payoffs from each column are:
+\[
+u_2(L)=3p+1(1-p)=1+2p,\qquad
+u_2(C)=2,\qquad
+u_2(R)=0\cdot p+3(1-p)=3-3p.
+\]
+Thus $C$ is a best response iff
+\[
+2\ge 1+2p \iff p\le \tfrac12,
+\qquad
+2\ge 3-3p \iff p\ge \tfrac13.
+\]
+So $C$ is a best response exactly when $p\in\left[\tfrac13,\tfrac12\right]$.
+
+\item \textbf{Step 3 (check Player 1 best responds to $C$).}
+If Player 2 plays $C$, then Player 1's payoffs are
+\[
+u_1(U,C)=3,\qquad u_1(M,C)=3,\qquad u_1(D,C)=1,
+\]
+so any mixture over $\{U,M\}$ is a best response.
+
+\end{enumerate}
+
+\noindent
+\textbf{Conclusion.}
+There are \textbf{no pure-strategy Nash equilibria}. The set of Nash equilibria is the continuum
+\[
+\boxed{\;
+\sigma_2 = C \text{ (pure), and } \sigma_1=(p,\,1-p,\,0)\text{ over }(U,M,D)
+\text{ with } p\in\Big[\tfrac13,\tfrac12\Big].
+\;}
+\]
+
+\vspace{1em}
+
+\section*{2. Correlated Equilibria}
+
+Consider the following game:
+
+\[
+\begin{array}{c|cc}
+ & L & R \\
+\hline
+U & (1,1) & (0,0) \\
+D & (0,0) & (1,1)
+\end{array}
+\]
+
+\begin{enumerate}
+\item[(a)] What are the Nash equilibria of the game (pure ones and non-pure ones)?
+\item[(b)] Does each of the Nash equilibria you found in (a) have a corresponding correlated equilibrium?  
+If so, write down the corresponding correlated equilibria.
+\item[(c)] Is $(\tfrac{1}{2}, 0, 0, \tfrac{1}{2})$ a correlated equilibrium?
+\item[(d)] Is $(p, 0, 0, 1-p)$ a correlated equilibrium?
+\item[(e)] Is $(\tfrac{1}{3}, \tfrac{1}{6}, \tfrac{1}{6}, \tfrac{1}{3})$ a correlated equilibrium?
+\item[(f)] Is $(p, \tfrac{1}{2}-p, \tfrac{1}{2}-p, p)$ a correlated equilibrium?
+\end{enumerate}
+
+\subsection*{Solution}
+
+Let $\mu=(a,b,c,d)$ denote a distribution over outcomes ordered as
+\[
+(U,L),(U,R),(D,L),(D,R),
+\]
+so $a=\mu(U,L)$, $b=\mu(U,R)$, $c=\mu(D,L)$, $d=\mu(D,R)$.
+
+\subsubsection*{(a) Nash equilibria}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Pure NE:} $(U,L)$ and $(D,R)$.
+\item \textbf{Mixed NE:} each player mixes $1/2$--$1/2$ between their two actions:
+\[
+\Pr(U)=\Pr(D)=\tfrac12,\qquad \Pr(L)=\Pr(R)=\tfrac12.
+\]
+\end{itemize}
+
+\subsubsection*{(b) Corresponding correlated equilibria}
+
+Yes.
+\begin{itemize}[leftmargin=2em]
+\item The pure NE correspond to degenerate correlated equilibria:
+\[
+(1,0,0,0)\quad\text{and}\quad(0,0,0,1).
+\]
+\item The mixed NE corresponds to the independent product distribution
+\[
+\Big(\tfrac14,\tfrac14,\tfrac14,\tfrac14\Big),
+\]
+which is also a correlated equilibrium.
+\end{itemize}
+
+\subsubsection*{Correlated equilibrium constraints for this game}
+
+The obedience constraints reduce to
+\[
+a\ge b,\qquad a\ge c,\qquad d\ge b,\qquad d\ge c,
+\]
+together with $a,b,c,d\ge 0$ and $a+b+c+d=1$.
+
+\subsubsection*{(c) $\big(\tfrac12,0,0,\tfrac12\big)$}
+
+Yes: $a=\tfrac12$, $b=c=0$, $d=\tfrac12$ satisfies the constraints.
+
+\subsubsection*{(d) $(p,0,0,1-p)$}
+
+Yes for all $p\in[0,1]$: again $b=c=0$ so the constraints hold.
+
+\subsubsection*{(e) $\big(\tfrac13,\tfrac16,\tfrac16,\tfrac13\big)$}
+
+Yes: $a=\tfrac13\ge\tfrac16=b=c$ and $d=\tfrac13\ge\tfrac16=b=c$.
+
+\subsubsection*{(f) $\big(p,\tfrac12-p,\tfrac12-p,p\big)$}
+
+Here $a=d=p$ and $b=c=\tfrac12-p$.
+The constraints require
+\[
+p\ge \tfrac12-p \iff p\ge \tfrac14,
+\]
+and feasibility requires $0\le p\le \tfrac12$.
+Hence it is a correlated equilibrium iff
+\[
+\boxed{\;p\in\Big[\tfrac14,\tfrac12\Big].\;}
+\]
+
+\vspace{1em}
+
+\section*{3. A Simple Example on Sequential Move Game}
+
+Consider the game in Question 2. Now instead of playing the game simultaneously,
+Player~1 moves first, and Player~2 moves next after observing Player~1’s action.
+Finally, after observing everything that has happened, Player~1 decides whether to
+accept the outcome.
+
+If she accepts, the payoffs are according to the matrix in Question~2.
+If she rejects, the payoffs for both players are $0.5$.
+
+\begin{enumerate}
+\item Draw the extensive form of the game.
+\item Find all mixed-strategy subgame-perfect equilibria of the game.
+\end{enumerate}
+
+\subsection*{Solution}
+
+\subsubsection*{Extensive form (description)}
+At the root, Player 1 chooses $U$ or $D$.
+After observing Player 1's move, Player 2 chooses $L$ or $R$.
+After observing $(\text{P1 action},\text{P2 action})$, Player 1 chooses \textit{Accept} or \textit{Reject}.
+If \textit{Accept}, payoffs are as in Question 2; if \textit{Reject}, payoffs are $(0.5,0.5)$.
+
+\subsubsection*{SPE (by backward induction)}
+
+At the final decision nodes, Player 1 compares the stage payoff to $0.5$:
+\[
+\text{Accept after }(U,L)\text{ and }(D,R)\quad (1>0.5),
+\qquad
+\text{Reject after }(U,R)\text{ and }(D,L)\quad (0<0.5).
+\]
+
+Given this, Player 2 prefers (since acceptance yields payoff $1$ and rejection yields $0.5$):
+\[
+\text{after }U:\ L \text{ (gives }1\text{) over }R \text{ (gives }0.5\text{),}
+\qquad
+\text{after }D:\ R \text{ (gives }1\text{) over }L \text{ (gives }0.5\text{).}
+\]
+
+Thus Player 1 gets payoff $1$ whether she chooses $U$ (leading to $(U,L)$)
+or $D$ (leading to $(D,R)$), so she may mix arbitrarily at the first move.
+
+\medskip
+\noindent
+\textbf{All mixed-strategy SPE:}
+\medskip
+\noindent
+\textbf{All mixed-strategy SPE:}
+for any $\alpha\in[0,1]$,
+\[
+\boxed{
+\begin{array}{l}
+\text{Player 1 (first move): } U \text{ w.p. }\alpha,\ D \text{ w.p. }1-\alpha;\\
+\text{Player 1 (final move): Accept after }(U,L),(D,R);\ \text{Reject after} (U,R),(D,L);\\
+\text{Player 2: } L \text{ after }U,\ \text{and }R \text{ after }D.
+\end{array}}
+\]
+
+\vspace{1em}
+
+\section*{4. A Little More Involved Example on Sequential Move Game}
+
+A seller has to invest $c(q) = q^2$ to produce a good of quality $q \ge 0$.
+There are two buyers and their valuation of a good of quality $q$ is equal to $v(q) = q$.
+
+The timing of the game is as follows:
+\begin{enumerate}
+\item First, the seller chooses the quality of the good $q$ and makes the investment $c(q)$
+(the seller can produce only one good).
+\item Then the buyers observe $q$ and make simultaneous offers.
+The offer of buyer $i = 1,2$ is the price $p_i \ge 0$ that he is willing to pay.
+\item Finally, the seller decides which offer to accept.
+The buyer whose offer is accepted pays the price that he offered.
+\end{enumerate}
+
+The seller’s payoff is equal to the difference between his revenue and the investment cost.
+If a buyer purchases a good of quality $q$ at price $p$, he obtains payoff $v(q) - p$.
+The payoff of a buyer whose offer was not accepted is $0$.
+
+\begin{enumerate}
+\item[(a)] Draw a sketch of the game tree.
+\item[(b)] What are the pure strategies of the players?
+\item[(c)] Find all the pure-strategy subgame-perfect equilibria of the game.
+\end{enumerate}
+
+\subsection*{Solution}
+
+\subsubsection*{(a) Sketch (verbal)}
+Seller chooses $q$; then buyers simultaneously choose $(p_1,p_2)$ after observing $q$;
+then seller chooses which offer to accept.
+
+\subsubsection*{(b) Pure strategies}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Seller:} choose $q\ge 0$ and an acceptance rule mapping each $(p_1,p_2)$ to an accepted buyer
+(when $p_1=p_2$, any tie-breaking is allowed).
+\item \textbf{Buyer $i$:} a bidding function $p_i(\cdot)$ specifying a price $p_i(q)\ge 0$ for every observed $q$.
+\end{itemize}
+
+\subsubsection*{(c) Pure-strategy SPNE}
+
+Fix a quality $q$. In the ensuing pricing subgame, each buyer values the good at $q$.
+In any pure-strategy Nash equilibrium of that subgame, both buyers must bid $q$:
+\begin{itemize}[leftmargin=2em]
+\item If both bid $p<q$, then a buyer can profitably deviate to $p+\varepsilon<q$ to win for sure and earn $q-(p+\varepsilon)>\frac{q-p}{2}$.
+\item If one bids $p_1>q$, then winning yields negative payoff $q-p_1<0$, so deviating to a losing bid yields $0$, which is higher.
+\end{itemize}
+Hence the (pure) equilibrium of the pricing subgame is
+\[
+p_1(q)=p_2(q)=q.
+\]
+
+Given this, the seller's revenue is $q$, so her payoff is
+\[
+\pi_S(q)=q-q^2.
+\]
+Maximizing: $\pi_S'(q)=1-2q=0$ gives $q^*=\tfrac12$.
+
+\medskip
+\noindent
+\textbf{Therefore, the pure-strategy SPNE are:}
+\[
+\boxed{
+q^*=\tfrac12;\quad
+p_1(q)=p_2(q)=q\ \forall q;\quad
+\text{seller accepts a highest offer, with arbitrary tie-breaking when }p_1=p_2.
+}
+\]
+(On the equilibrium path: $q=\tfrac12$, $p_1=p_2=\tfrac12$, seller payoff $1/4$, each buyer payoff $0$.)
+
+\end{document}

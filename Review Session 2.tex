@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{AS 180.602 Micro Theory II, Spring 2026}\\
+Review Session 2 Exercises
+\end{center}
+
+\vspace{1em}
+
+\section*{1. Mixed Strategy Nash Equilibria}
+
+Find all the mixed (including pure) strategy Nash equilibria of the following game:
+
+\[
+\begin{array}{c|ccc}
+ & L & C & R \\
+\hline
+U & (1,3) & (3,2) & (5,0) \\
+M & (4,1) & (3,2) & (2,3) \\
+D & (0,5) & (1,3) & (1,1)
+\end{array}
+\]
+
+\vspace{1em}
+
+\section*{2. Correlated Equilibria}
+
+Consider the following game:
+
+\[
+\begin{array}{c|cc}
+ & L & R \\
+\hline
+U & (1,1) & (0,0) \\
+D & (0,0) & (1,1)
+\end{array}
+\]
+
+\begin{enumerate}
+\item[(a)] What are the Nash equilibria of the game (pure ones and non-pure ones)?
+\item[(b)] Does each of the Nash equilibria you found in (a) have a corresponding correlated equilibrium?  
+If so, write down the corresponding correlated equilibria.
+\item[(c)] Is $(\tfrac{1}{2}, 0, 0, \tfrac{1}{2})$ a correlated equilibrium?
+\item[(d)] Is $(p, 0, 0, 1-p)$ a correlated equilibrium?
+\item[(e)] Is $(\tfrac{1}{3}, \tfrac{1}{6}, \tfrac{1}{6}, \tfrac{1}{3})$ a correlated equilibrium?
+\item[(f)] Is $(p, \tfrac{1}{2}-p, \tfrac{1}{2}-p, p)$ a correlated equilibrium?
+\end{enumerate}
+
+\vspace{1em}
+
+1. A Simple Example on Sequential Move Game
+
+Consider the game in last section Q2. Now instead of playing the game simultaneously,
+Player~1 moves first, and Player~2 moves next after observing Player~1’s action.
+Finally, after observing everything that has happened, Player~1 decides whether to
+accept the outcome.
+
+If she accepts, the payoffs are according to the payoff matrix.
+If she rejects, the payoffs for both players are $0.5$.
+
+\begin{enumerate}
+\item Draw the extensive form of the game.
+\item Find all mixed-strategy subgame-perfect equilibria of the game.
+\end{enumerate}
+
+\vspace{1em}
+
+2. A Little More Involved Example on Sequential Move Game
+
+A seller has to invest $c(q) = q^2$ to produce a good of quality $q \ge 0$.
+There are two buyers, and their valuation of a good of quality $q$ is equal to $v(q) = q$.
+
+The timing of the game is as follows:
+\begin{enumerate}
+\item First, the seller chooses the quality of the good $q$ and makes the investment $c(q)$
+(the seller can produce only one good).
+\item Then the buyers observe $q$ and make simultaneous offers.
+The offer of buyer $i = 1,2$ is the price $p_i \ge 0$ that he is willing to pay.
+\item Finally, the seller decides which offer to accept.
+The buyer whose offer is accepted pays the price that he offered.
+\end{enumerate}
+
+The seller’s payoff is equal to the difference between his revenue and the investment cost.
+If a buyer purchases a good of quality $q$ at price $p$, he obtains payoff $v(q) - p$.
+The payoff of a buyer whose offer was not accepted is $0$.
+
+\begin{enumerate}
+\item[(a)] Draw a sketch of the game tree.
+\item[(b)] What are the pure strategies of the players?
+\item[(c)] Find all the pure-strategy subgame-perfect equilibria of the game.
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array,multirow}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{180.602 Micro Theory, Spring 2026}\\
+Review Session 5
+\end{center}
+
+\vspace{1.2em}
+
+\noindent\textbf{Exercise (Infinitely repeated game)}\\
+Consider an infinitely repeated game in which the stage game is the following:
+
+\vspace{0.8em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c c|c c}
+ & & \multicolumn{2}{c}{Player 2} \\
+ & & $h$ & $l$ \\
+\hline
+\multirow{2}{*}{Player 1}
+ & $H$ & $4,3$ & $0,2$ \\
+ & $L$ & $5,0$ & $3,1$
+\end{tabular}
+\end{center}
+
+\vspace{0.8em}
+
+\noindent
+Suppose player 1 is infinitely lived, discounts the future with discount factor $\delta$,
+and plays the above game in every period with a different player 2. For example, player 1
+may be a surgeon and the player 2s are a sequence of patients. Since each player 2 is
+short-lived, he cares about only his payoff in the period in which he plays.
+
+\medskip
+
+\noindent
+Suppose that in every period, each player can observe the actions of all previous players.
+That is, this is a game of perfect monitoring. Describe a SPE in which player 1 chooses $H$
+in every period on the equilibrium path. To support this equilibrium, how patient must
+player 1 be?
+
+% ------------------------------------------------------------
+% Infinitely repeated game: long-lived player 1 vs sequence of short-lived player 2s
+% Perfect monitoring. Construct SPE with 1 playing H on path.
+% ------------------------------------------------------------
+
+\paragraph{Stage game.}
+Player 1 chooses $H$ or $L$, and the current short-lived player 2 chooses $h$ or $l$:
+\[
+\begin{array}{c|cc}
+ & h & l\\ \hline
+H & (4,3) & (0,2)\\
+L & (5,0) & (3,1)
+\end{array}
+\]
+
+Given $H$, player 2 prefers $h$ since $3>2$.
+Given $L$, player 2 prefers $l$ since $1>0$.
+Hence in any period, a myopic player 2 best-responds as
+\[
+BR_2(H)=h,\qquad BR_2(L)=l.
+\]
+
+One shot deviation: $1 \leq \frac{\delta}{1- \delta} \Rightarrow \delta \geq \frac{1}{2}$ 
+
+
+\bigskip
+
+\noindent\textbf{Exercise 2(BNE)}\\
+Two rival armies plan to seize a disputed territory. Each army's general can choose either to
+attack $(A)$ or not to attack $(N)$. In addition, each army is either strong $(S)$ or weak $(W)$
+with equal probability, and the realizations for each army are independent. The type of each
+army is known only to that army's general. An army can capture the territory if either
+\begin{enumerate}
+\item[(i)] it attacks and its rival does not; or
+\item[(ii)] both attack, but it is strong and the rival is weak.
+\end{enumerate}
+If both attack and are of equal strength, then neither army captures the territory. As for payoffs,
+the territory is worth $m>0$ if captured and each army has a cost of fighting equal to $s$ if it is
+strong and $w$ if it is weak, where $0<s<w$. If an army attacks but its rival does not, no costs are
+incurred by either side.
+
+\begin{enumerate}
+\item[(a)] Write down the pure strategy set of each player.
+\vspace{1.5em}
+
+\item[(b)] Under what condition on $m,w,s$ does there exist a strictly dominated strategy for each player?
+If no such conditions exist, explain.
+\vspace{1.5em}
+
+\item[(c)] Suppose $m=3$, $w=4$, $s=2$. Does there exist a pure strategy BNE? If so, find all of them.
+If not, explain.
+\vspace{1.5em}
+
+\item[(d)] Suppose $m=3$, $w=2$, $s=1$. Does there exist a pure strategy BNE? If so, find all of them.
+If not, explain.
+\end{enumerate}
+% ------------------------------------------------------------
+% Two-armies Bayesian game (types S/W iid, prob 1/2 each)
+% Actions: Attack A or Not N. Prize m>0. If both attack, each pays type-dependent cost:
+%   strong pays s, weak pays w, with 0<s<w.
+% If one attacks and other not: attacker captures m, and (per problem) no costs incurred.
+% If both attack: strong beats weak; equal strengths => no one captures.
+% ------------------------------------------------------------
+
+\paragraph{Payoffs (given types).}
+If an army plays $N$, its payoff is $0$ regardless of the rival's action.
+If it plays $A$ and the rival plays $N$, it captures the territory and gets $m$ (no costs).
+If both play $A$, then:
+\[
+u(A,A)=
+\begin{cases}
+m-s & \text{if you are }S\text{ and rival is }W,\\
+-s   & \text{if you are }S\text{ and rival is }S,\\
+-w   & \text{if you are }W\text{ (rival either }S\text{ or }W).
+\end{cases}
+\]
+
+\begin{enumerate}
+\item[(a)] \textbf{Pure strategy sets.}
+A pure strategy is a map from type to action, i.e.\ an element of
+\[
+\Sigma_i^{\text{pure}}=\{(a_S,a_W): a_S\in\{A,N\},\ a_W\in\{A,N\}\}.
+\]
+Equivalently, each player has four pure strategies:
+\[
+AA,\ AN,\ NA,\ NN,
+\]
+where (e.g.) $AN$ means ``play $A$ if $S$ and $N$ if $W$.''
+
+\item[(b)] A strictly dominated strategy exists if $m > 2s$. Under this condition, any strategy where a Strong army chooses $N$ (i.e., $(N, A)$ and $(N, N)$) is strictly dominated by a strategy where it chooses $A$.
+
+\item[(c)] \textbf{Case $m=3,\ w=4,\ s=2$: pure-strategy BNE.}
+
+Let the rival's pure strategy be $(p_S,p_W)\in\{0,1\}^2$ where $p_\tau=1$ means ``attack when type $\tau$.''
+For your strong type, if you choose $A$ your expected payoff is
+\[
+U_S(A)= m\Bigl(1-\frac{p_S+p_W}{2}\Bigr) + (m-s)\frac{p_W}{2} + (-s)\frac{p_S}{2}
+      = m - \frac{p_S(m+s)+p_W s}{2},
+\]
+so you prefer $A$ to $N$ iff $U_S(A)\ge 0$.
+For your weak type,
+\[
+U_W(A)= m\Bigl(1-\frac{p_S+p_W}{2}\Bigr) + (-w)\frac{p_S+p_W}{2}
+      = m - \frac{(m+w)(p_S+p_W)}{2}.
+\]
+
+Plugging $(m,w,s)=(3,4,2)$ gives the best replies:
+\begin{itemize}
+\item If rival plays $AN$ (i.e.\ $p_S=1,p_W=0$), then $U_S(A)=(m-s)/2=1/2>0$ and $U_W(A)=(m-w)/2=-1/2<0$,
+so the best reply is $AN$.
+\item If rival plays $AA$ (i.e.\ $p_S=p_W=1$), then $U_S(A)=(m-2s)/2=-1/2<0$ and $U_W(A)=-w=-4<0$,
+so the best reply is $NN$.
+\item If rival plays $NN$, then both types strictly prefer $A$, so the best reply is $AA$.
+\end{itemize}
+Hence the pure-strategy Bayesian Nash equilibria are:
+\[
+(AN,AN),\qquad (NN,AA),\qquad (AA,NN),
+\]
+where the ordered pair denotes (player 1 strategy, player 2 strategy).
+
+\item[(d)] \textbf{Case $m=3,\ w=2,\ s=1$: pure-strategy BNE.}
+
+Using the same formulas,
+against rival $AN$ (so $p_S=1,p_W=0$) we have
+\[
+U_S(A)=(m-s)/2=1>0,\qquad U_W(A)=(m-w)/2=1/2>0,
+\]
+so the best reply to $AN$ is $AA$.
+Against rival $AA$ (so $p_S=p_W=1$),
+\[
+U_S(A)=(m-2s)/2=(3-2)/2=1/2>0,\qquad U_W(A)=-w=-2<0,
+\]
+so the best reply to $AA$ is $AN$.
+
+Therefore the (asymmetric) pure-strategy Bayesian Nash equilibria are exactly
+\[
+(AA,AN)\quad\text{and}\quad(AN,AA).
+\]
+There is no symmetric pure-strategy BNE in this parameter case.
+\end{enumerate}
+
+\end{document}

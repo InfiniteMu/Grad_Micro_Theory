@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array,multirow}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{180.602 Micro Theory, Spring 2026}\\
+Review Session 5
+\end{center}
+
+\vspace{1.2em}
+
+\noindent\textbf{Exercise 1 (Infinitely repeated game)}\\
+Consider an infinitely repeated game in which the stage game is the following:
+
+\vspace{0.8em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c c|c c}
+ & & \multicolumn{2}{c}{Player 2} \\
+ & & $h$ & $l$ \\
+\hline
+\multirow{2}{*}{Player 1}
+ & $H$ & $4,3$ & $0,2$ \\
+ & $L$ & $5,0$ & $3,1$
+\end{tabular}
+\end{center}
+
+\vspace{0.8em}
+
+\noindent
+Suppose player 1 is infinitely lived, discounts the future with discount factor $\delta$,
+and plays the above game in every period with a different player 2. For example, player 1
+may be a surgeon and the player 2s are a sequence of patients. Since each player 2 is
+short-lived, he cares about only his payoff in the period in which he plays.
+
+\medskip
+
+\noindent
+Suppose that in every period, each player can observe the actions of all previous players.
+That is, this is a game of perfect monitoring. Describe a SPE in which player 1 chooses $H$
+in every period on the equilibrium path. To support this equilibrium, how patient must
+player 1 be?
+
+\bigskip
+
+\noindent\textbf{Exercise 2(BNE)}\\
+Two rival armies plan to seize a disputed territory. Each army's general can choose either to
+attack $(A)$ or not to attack $(N)$. In addition, each army is either strong $(S)$ or weak $(W)$
+with equal probability, and the realizations for each army are independent. The type of each
+army is known only to that army's general. An army can capture the territory if either
+\begin{enumerate}
+\item[(i)] it attacks and its rival does not; or
+\item[(ii)] both attack, but it is strong and the rival is weak.
+\end{enumerate}
+If both attack and are of equal strength, then neither army captures the territory. As for payoffs,
+the territory is worth $m>0$ if captured and each army has a cost of fighting equal to $s$ if it is
+strong and $w$ if it is weak, where $0<s<w$. If an army attacks but its rival does not, no costs are
+incurred by either side.
+
+\begin{enumerate}
+\item[(a)] Write down the pure strategy set of each player.
+\vspace{1.5em}
+
+\item[(b)] Under what condition on $m,w,s$ does there exist a strictly dominated strategy for each player?
+If no such conditions exist, explain.
+\vspace{1.5em}
+
+\item[(c)] Suppose $m=3$, $w=4$, $s=2$. Does there exist a pure strategy BNE? If so, find all of them.
+If not, explain.
+\vspace{1.5em}
+
+\item[(d)] Suppose $m=3$, $w=2$, $s=1$. Does there exist a pure strategy BNE? If so, find all of them.
+If not, explain.
+\end{enumerate}
+\end{document}

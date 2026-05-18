@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+\textbf{Micro Theory, AS 180.602}\\
+Review Session 4
+\end{center}
+
+
+
+1. We consider a discrete version of an all-pay auction.
+Each bidder submits a bid. The highest bid gets the good, but all bidders pay their bids.
+Suppose player 1 values the item at $3$ while player 2 values the item at $5$.
+Each player can bid either $0$, $1$, or $2$.
+
+If player $i$ bids more than player $j$, then $i$ wins the item and both players pay.
+If both players bid the same amount, then each wins the item with equal probability,
+and again both players pay. Each player’s payoff is the difference between the value
+of the item (if he wins) and the amount that he pays.
+\begin{enumerate}
+\item[(a)]Write down the strategic form of this game.
+\item[(b)]Does either player have a weakly or strictly dominated strategy?
+\item[(c)]What strategies survive the process of iterated deletion of strictly
+dominated strategies? What about iterated deletion of weakly dominated strategies?
+\item[(d)]Find all the Nash equilibria in mixed strategies.
+\end{enumerate}
+
+
+\vspace{1.5em}
+
+2. Consider the following prisoners’ dilemma game:
+
+\[
+\begin{array}{c|cc}
+ & C & D \\
+\hline
+C & (5,5) & (0,7) \\
+D & (7,0) & (1,1)
+\end{array}
+\]
+
+Suppose that there is an institution that taxes $D$, that is, for each player,
+if she chooses $D$, she pays a tax that costs her payoff $t>0$.
+
+\begin{enumerate}
+\item[(a)] For what values of $t$ does a player have a strictly dominated strategy?
+What about a weakly dominated strategy?
+\item[(b)] Find all the mixed-strategy Nash equilibria as functions of $t$.
+Are there values of $t$ such that $(C,C)$ constitutes a Nash equilibrium?
+Are there values of $t$ such that $(C,C)$ constitutes a unique Nash equilibrium?
+\end{enumerate}
+
+Suppose now that prior to playing the game, the two players each choose a $t>0$.
+If they choose the same $t$, then they go on to play the simultaneous-move game
+with the tax $t$ on the action $D$.
+If they choose different $t$, then there is no tax on the action $D$.
+
+\begin{enumerate}
+\item[(c)] Does there exist a subgame perfect equilibrium in which $(C,C)$
+is chosen in the simultaneous-move game? If so, find one; if not, explain why not.
+Does there exist a subgame perfect equilibrium in which $(D,D)$ is chosen
+in the simultaneous-move game? If so, find one; if not, explain why not.
+\end{enumerate}
+
+
+
+
+\end{document}
