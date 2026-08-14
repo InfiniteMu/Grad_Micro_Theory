@@ -29,16 +29,14 @@ D & (0,5) & (1,3) & (1,1)
 
 \subsection*{Solution}
 
-\begin{enumerate}[leftmargin=2em]
-\item \textbf{Step 1 (eliminate a dominated strategy).}
 For Player 1, $M$ strictly dominates $D$ since
 \[
 4>0,\qquad 3>1,\qquad 2>1.
 \]
 Hence in any Nash equilibrium, Player 1 assigns probability $0$ to $D$.
 
-\item \textbf{Step 2 (let Player 1 mix over $U$ and $M$).}
-Let Player 1 play $U$ with probability $p$ and $M$ with probability $1-p$.
+Restricting attention to $U$ and $M$, let Player 1 play $U$ with probability $p$
+and $M$ with probability $1-p$.
 Player 2's expected payoffs from each column are:
 \[
 u_2(L)=3p+1(1-p)=1+2p,\qquad
@@ -53,14 +51,12 @@ Thus $C$ is a best response iff
 \]
 So $C$ is a best response exactly when $p\in\left[\tfrac13,\tfrac12\right]$.
 
-\item \textbf{Step 3 (check Player 1 best responds to $C$).}
-If Player 2 plays $C$, then Player 1's payoffs are
+It remains to verify Player 1's response. If Player 2 plays $C$, Player 1's
+payoffs are
 \[
 u_1(U,C)=3,\qquad u_1(M,C)=3,\qquad u_1(D,C)=1,
 \]
 so any mixture over $\{U,M\}$ is a best response.
-
-\end{enumerate}
 
 \noindent
 \textbf{Conclusion.}
